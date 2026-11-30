@@ -8,149 +8,42 @@
     <div class="row g-4">
 
         <div class="col-12 col-md-6 col-lg-4">
-            <div class="product-card">
+            <div class="product-card" data-product-id="casual-shirt" data-price="2500">
                 <a href="product1.html">
                     <img src="assets/img/p1.webp" class="img-fluid" alt="Men's casual shirt">
                 </a>
                 <h5>Casual Shirt</h5>
                 <p>Rs. 2,500</p>
 
-                <button class="btn btn-dark add-to-cart">
+                <button class="btn btn-dark add-to-cart" type="button">
                     Add to Cart
                 </button>
             </div>
         </div>
 
         <div class="col-12 col-md-6 col-lg-4">
-            <div class="product-card">
+            <div class="product-card" data-product-id="fashion-outfit" data-price="3520">
                 <a href="product2.html">
                     <img src="assets/img/p2.webp" class="img-fluid" alt="Women's fashion outfit">
                 </a>
                 <h5>Fashion Outfit</h5>
                 <p>Rs. 3,520</p>
 
-                <button class="btn btn-primary add-to-cart" type="button" data-bs-toggle="offcanvas"
-                    data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">Add to Cart</button>
-
-                <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight"
-                    aria-labelledby="offcanvasRightLabel">
-                    <div class="offcanvas-header">
-                        <h5 class="offcanvas-title" id="offcanvasRightLabel">Add to Cart</h5>
-                        <button type="button" class="btn-close" id="closeCart" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-                    </div>
-                    <div class="offcanvas-body">
-
-                        <!-- Cart Overlay -->
-                        <div class="cart-overlay" id="cartOverlay"></div>
-
-                        <!-- Shopping Cart Drawer -->
-                        <div class="cart-drawer" id="cartDrawer">
-
-                            <!-- Cart Header -->
-                            <div class="cart-header">
-                                <div class="d-flex align-items-center gap-2">
-                                    <h5 class="mb-0">Cart</h5>
-                                    <span class="cart-badge" id="drawer-cart-count">1</span>
-                                </div>
-
-                                <button class="cart-close" id="closeCart" aria-label="Close cart">
-                                    <i class="bi bi-x-lg"></i>
-                                </button>
-                            </div>
-
-                            <!-- Cart Products -->
-                            <div class="cart-products">
-
-                                <div class="cart-product">
-
-                                    <div class="cart-product-image">
-                                        <img src="assets/img/p1.webp" alt="Casual Shirt">
-                                    </div>
-
-                                    <div class="cart-product-details">
-
-                                        <h6>Casual Shirt</h6>
-
-                                        <p class="product-price">
-                                            Rs. 2,500.00 <span>× 1</span>
-                                        </p>
-
-                                        <div class="quantity-control">
-
-                                            <button class="quantity-btn" id="decreaseQty">
-                                                −
-                                            </button>
-
-                                            <span id="productQuantity">1</span>
-
-                                            <button class="quantity-btn" id="increaseQty">
-                                                +
-                                            </button>
-
-                                        </div>
-
-                                    </div>
-
-                                    <button class="remove-product" id="removeProduct">
-                                        Remove
-                                    </button>
-
-                                </div>
-
-                            </div>
-
-                            <!-- Cart Bottom -->
-                            <div class="cart-bottom">
-
-                                <!-- Order Note -->
-                                <div class="order-note">
-                                    <button type="button" id="orderNoteBtn">
-                                        <i class="bi bi-journal-text"></i>
-                                        Order Note
-                                    </button>
-
-                                    <textarea id="orderNote" class="form-control mt-3" rows="3"
-                                        placeholder="Add a note to your order..."></textarea>
-                                </div>
-
-                                <!-- Total -->
-                                <div class="cart-total">
-                                    <h5>Total:</h5>
-                                    <h5 id="cartTotal">Rs. 2,500.00</h5>
-                                </div>
-
-                                <p class="shipping-note">
-                                    Taxes and shipping calculated at checkout
-                                </p>
-
-                                <!-- Checkout -->
-                                <button class="checkout-btn">
-                                    CHECK OUT
-                                </button>
-
-                                <!-- View Cart -->
-                                <div class="view-cart">
-                                    <a href="cart.html">VIEW CART</a>
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-                </div>
+                <button class="btn btn-primary add-to-cart" type="button">
+                    Add to Cart
+                </button>
             </div>
         </div>
 
         <div class="col-12 col-md-6 col-lg-4">
-            <div class="product-card">
+            <div class="product-card" data-product-id="premium-jacket" data-price="4520">
                 <a href="product3.html">
                     <img src="assets/img/p3.webp" class="img-fluid" alt="Fashion jacket">
                 </a>
                 <h5>Premium Jacket</h5>
                 <p>Rs. 4,520</p>
 
-                <button class="btn btn-dark add-to-cart">
+                <button class="btn btn-dark add-to-cart" type="button">
                     Add to Cart
                 </button>
 
@@ -159,4 +52,49 @@
 
     </div>
 
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+        <div class="cart-header">
+            <div class="d-flex align-items-center gap-2">
+                <h5 class="mb-0">Cart</h5>
+                <span class="cart-badge" id="drawer-cart-count">0</span>
+            </div>
+
+            <button type="button" class="cart-close" id="closeCart" aria-label="Close cart">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <div class="cart-products" id="cartProducts" aria-live="polite"></div>
+
+        <div class="cart-bottom">
+            <div class="order-note">
+                <button type="button" id="orderNoteBtn">
+                    <i class="bi bi-journal-text"></i>
+                    Order Note
+                </button>
+
+                <textarea id="orderNote" class="form-control mt-3" rows="3"
+                    placeholder="Add a note to your order..."></textarea>
+            </div>
+
+            <div class="cart-total">
+                <h5>Total:</h5>
+                <h5 id="cartTotal">Rs. 0.00</h5>
+            </div>
+
+            <p class="shipping-note">
+                Taxes and shipping calculated at checkout
+            </p>
+
+            <button class="checkout-btn" id="checkoutButton" type="button">
+                CHECK OUT
+            </button>
+
+            <div class="view-cart">
+                <a href="cart.html">VIEW CART</a>
+            </div>
+        </div>
+    </aside>
 </section>
