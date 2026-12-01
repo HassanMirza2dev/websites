@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shopping Cart | THREADS.</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div id="header"></div>
+
+    <!-- Cart Page -->
+    <main class="container py-5">
+
+        <div class="cart-page-heading">
+            <p>YOUR SHOPPING BAG</p>
+            <h1>Shopping Cart</h1>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Cart Products -->
+            <div class="col-lg-8">
+
+                <div class="cart-page-box">
+
+                    <div class="cart-page-title">
+                        <h5>Your Products</h5>
+                        <a href="../index.html#shop">Continue Shopping</a>
+                    </div>
+
+                    <div id="cartPageProducts"></div>
+
+                    <div id="emptyCart" class="empty-cart-page" hidden>
+                        <i class="bi bi-bag"></i>
+                        <h4>Your cart is empty</h4>
+                        <p>Looks like you haven't added anything yet.</p>
+                        <a href="../index.html#shop" class="btn btn-dark">
+                            Explore Products
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Order Summary -->
+            <div class="col-lg-4">
+
+                <div class="cart-summary">
+
+                    <h4>Order Summary</h4>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="pageSubtotal">Rs. 0</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span>Calculated at checkout</span>
+                    </div>
+
+                    <hr>
+
+                    <div class="summary-row summary-total">
+                        <span>Total</span>
+                        <span id="pageTotal">Rs. 0</span>
+                    </div>
+
+                    <label for="pageOrderNote" class="form-label mt-4">
+                        Order Note
+                    </label>
+
+                    <textarea id="pageOrderNote"
+                        class="form-control"
+                        rows="3"
+                        placeholder="Add a note to your order..."></textarea>
+
+                    <button class="checkout-btn mt-4" id="pageCheckout">
+                        CHECK OUT
+                    </button>
+
+                    <div class="text-center mt-3">
+                        <a href="../index.html#shop" class="continue-shopping">
+                            Continue Shopping
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Cart Page JS -->
+    <script src="../assets/js/cart-page.js"></script>
+
+</body>
+</html>
