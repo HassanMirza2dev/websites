@@ -26,7 +26,105 @@ async function loadSections() {
         container.innerHTML = await response.text();
     }));
 
+    initializeProductSearch();
     initializeCart();
+}
+
+function initializeProductSearch() {
+    const openButton = document.querySelector("#openSearch");
+    const overlay = document.querySelector("#searchOverlay");
+    const searchInput = document.querySelector("#productSearch");
+    const productCards = [...document.querySelectorAll("#shop .product-card")];
+    const results = document.querySelector("#searchResults");
+    const resultsTitle = document.querySelector("#searchResultsTitle");
+    const closeButton = document.querySelector("#closeSearch");
+    const clearButton = document.querySelector("#clearSearch");
+    const viewAllLink = document.querySelector("#viewAllProducts");
+    const searchForm = document.querySelector("#productSearchForm");
+
+    if (!openButton || !overlay || !searchInput || !results) {
+        return;
+    }
+
+    function renderResults() {
+        const query = searchInput.value.trim().toLocaleLowerCase();
+        const matchingProducts = productCards.filter(card => {
+            const name = card.querySelector("h5").textContent.toLocaleLowerCase();
+            return name.includes(query);
+        });
+
+        resultsTitle.textContent = query ? "Search Results" : "Popular Products";
+        results.replaceChildren();
+
+        if (matchingProducts.length === 0) {
+            const emptyMessage = document.createElement("p");
+            emptyMessage.className = "search-empty";
+            emptyMessage.textContent = "No products found. Try another search.";
+            results.append(emptyMessage);
+            return;
+        }
+
+        matchingProducts.forEach(card => {
+            const link = document.createElement("a");
+            link.className = "search-result";
+            link.href = card.querySelector("a").getAttribute("href");
+
+            const image = document.createElement("img");
+            image.src = card.querySelector("img").src;
+            image.alt = card.querySelector("img").alt;
+
+            const details = document.createElement("span");
+            details.className = "search-result-details";
+
+            const name = document.createElement("strong");
+            name.textContent = card.querySelector("h5").textContent.trim();
+
+            const price = document.createElement("span");
+            price.className = "search-result-price";
+            price.textContent = card.querySelector("p").textContent.trim();
+
+            details.append(name, price);
+            link.append(image, details);
+            results.append(link);
+        });
+    }
+
+    function openSearch() {
+        overlay.hidden = false;
+        document.body.style.overflow = "hidden";
+        renderResults();
+        searchInput.focus();
+    }
+
+    function closeSearch() {
+        overlay.hidden = true;
+        document.body.style.overflow = "";
+        openButton.focus();
+    }
+
+    openButton.addEventListener("click", openSearch);
+    closeButton.addEventListener("click", closeSearch);
+    searchInput.addEventListener("input", renderResults);
+    searchForm.addEventListener("submit", event => event.preventDefault());
+    clearButton.addEventListener("click", () => {
+        searchInput.value = "";
+        renderResults();
+        searchInput.focus();
+    });
+
+    overlay.addEventListener("click", event => {
+        if (event.target === overlay) {
+            closeSearch();
+        }
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && !overlay.hidden) {
+            closeSearch();
+        }
+    });
+
+    viewAllLink.addEventListener("click", closeSearch);
 }
 
 function initializeCart() {
@@ -44,12 +142,14 @@ function initializeCart() {
         cartDrawer.classList.add("active");
         cartOverlay.classList.add("active");
         cartDrawer.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
     }
 
     function closeCart() {
         cartDrawer.classList.remove("active");
         cartOverlay.classList.remove("active");
         cartDrawer.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
     }
 
     function renderCart() {
@@ -58,8 +158,9 @@ function initializeCart() {
 
         if (cartItems.size === 0) {
             const emptyMessage = document.createElement("p");
-            emptyMessage.className = "text-muted";
-            emptyMessage.textContent = "Your cart is empty.";
+            emptyMessage.className = "cart-empty";
+            emptyMessage.innerHTML =
+                '<i class="bi bi-bag"></i><strong>Your cart is empty</strong><span>Add a few products to get started.</span>';
             cartProducts.append(emptyMessage);
         }
 
@@ -181,7 +282,18 @@ function initializeCart() {
 
     document.querySelector("#orderNoteBtn").addEventListener("click", () => {
         const note = document.querySelector("#orderNote");
+        const button = document.querySelector("#orderNoteBtn");
         note.hidden = !note.hidden;
+        button.setAttribute("aria-expanded", String(!note.hidden));
+        if (!note.hidden) {
+            note.focus();
+        }
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && cartDrawer.classList.contains("active")) {
+            closeCart();
+        }
     });
 
     document.querySelector("#checkoutButton").addEventListener("click", () => {
