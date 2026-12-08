@@ -312,3 +312,8 @@ function initializeCart() {
 loadSections().catch(error => {
     console.error("Failed to initialize page:", error);
 });
+let note = {
+    hidden: false
+};
+
+console.log(!note.hidden);
