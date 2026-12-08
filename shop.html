@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | THREADS.</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="shop-page">
+    <header class="about-page-header">
+        <div class="container">
+            <a class="about-page-brand" href="index.html">THREADS.</a>
+            <div class="d-flex align-items-center gap-3">
+                <a class="about-back-link" href="index.html">
+                    <i class="bi bi-arrow-left"></i> Back to Home
+                </a>
+                <button class="btn btn-light cart-btn" type="button" aria-label="Open shopping cart">
+                    <i class="bi bi-bag"></i>
+                    <span id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container shop-page-heading">
+            <p>OUR COLLECTION</p>
+            <h1>Shop All Products</h1>
+        </div>
+
+        <section class="container shop-page-products" aria-label="Shop products and filters">
+            <div class="row g-4">
+                <aside class="col-12 col-lg-3" aria-label="Product filters">
+                    <div class="shop-filters">
+                        <details class="shop-filter-group" open>
+                            <summary>
+                                <span>Price</span>
+                                <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                            </summary>
+                            <div class="shop-price-filter">
+                                <label class="visually-hidden" for="priceFilter">Maximum price</label>
+                                <input id="priceFilter" type="range" min="0" max="8900" step="100" value="8900">
+                                <div class="shop-price-values">
+                                    <span>Rs. 0</span>
+                                    <output id="priceFilterValue" for="priceFilter">Up to Rs. 8,900</output>
+                                </div>
+                            </div>
+                        </details>
+
+                        <details class="shop-filter-group" open>
+                            <summary>
+                                <span>Availability</span>
+                                <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                            </summary>
+                            <div class="shop-availability-filters">
+                                <label class="shop-filter-switch">
+                                    <span>In Stock Only</span>
+                                    <input type="checkbox" id="inStockFilter">
+                                    <span class="shop-switch-track" aria-hidden="true"></span>
+                                </label>
+                                <label class="shop-filter-switch">
+                                    <span>On Sale</span>
+                                    <input type="checkbox" id="onSaleFilter">
+                                    <span class="shop-switch-track" aria-hidden="true"></span>
+                                </label>
+                                <label class="shop-filter-switch">
+                                    <span>Newest Arrivals</span>
+                                    <input type="checkbox" id="newestFilter">
+                                    <span class="shop-switch-track" aria-hidden="true"></span>
+                                </label>
+                            </div>
+                        </details>
+                    </div>
+                </aside>
+
+                <div class="col-12 col-lg-9" id="shop">
+                    <div class="row g-4">
+                        <div class="shop-product-column col-12 col-md-6 col-lg-4">
+                            <article class="product-card" data-product-id="casual-shirt" data-price="2500"
+                                data-in-stock="true" data-on-sale="false" data-newest="true">
+                                <a href="product1.html">
+                                    <img src="assets/img/p1.webp" class="img-fluid" alt="Men's casual shirt">
+                                </a>
+                                <h5>Casual Shirt</h5>
+                                <p>Rs. 2,500</p>
+                                <a class="btn btn-outline-dark mb-2" href="product1.html">View Product</a>
+                                <button class="btn btn-dark add-to-cart" type="button">Add to Cart</button>
+                            </article>
+                        </div>
+
+                        <div class="shop-product-column col-12 col-md-6 col-lg-4">
+                            <article class="product-card" data-product-id="fashion-outfit" data-price="3520"
+                                data-in-stock="true" data-on-sale="false" data-newest="false">
+                                <a href="product2.html">
+                                    <img src="assets/img/p2.webp" class="img-fluid" alt="Women's fashion outfit">
+                                </a>
+                                <h5>Fashion Outfit</h5>
+                                <p>Rs. 3,520</p>
+                                <a class="btn btn-outline-dark mb-2" href="product2.html">View Product</a>
+                                <button class="btn btn-dark add-to-cart" type="button">Add to Cart</button>
+                            </article>
+                        </div>
+
+                        <div class="shop-product-column col-12 col-md-6 col-lg-4">
+                            <article class="product-card" data-product-id="premium-jacket" data-price="4520"
+                                data-in-stock="true" data-on-sale="false" data-newest="false">
+                                <a href="product3.html">
+                                    <img src="assets/img/p3.webp" class="img-fluid" alt="Premium fashion jacket">
+                                </a>
+                                <h5>Premium Jacket</h5>
+                                <p>Rs. 4,520</p>
+                                <a class="btn btn-outline-dark mb-2" href="product3.html">View Product</a>
+                                <button class="btn btn-dark add-to-cart" type="button">Add to Cart</button>
+                            </article>
+                        </div>
+                    </div>
+                    <p class="shop-filter-empty" id="shopFilterEmpty" role="status" hidden>
+                        No products match these filters.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+        <div class="cart-header">
+            <div class="d-flex align-items-center gap-2">
+                <h5 class="mb-0">Cart</h5>
+                <span class="cart-badge" id="drawer-cart-count">0</span>
+            </div>
+            <button type="button" class="cart-close" id="closeCart" aria-label="Close cart">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <div class="cart-products" id="cartProducts" aria-live="polite"></div>
+
+        <div class="cart-bottom">
+            <div class="order-note">
+                <button type="button" id="orderNoteBtn" aria-controls="orderNote" aria-expanded="false">
+                    <i class="bi bi-journal-text"></i>
+                    Order Note
+                </button>
+                <textarea id="orderNote" class="form-control mt-3" rows="3"
+                    placeholder="Add a note to your order..." hidden></textarea>
+            </div>
+            <div class="cart-total">
+                <h5>Total:</h5>
+                <h5 id="cartTotal">Rs. 0.00</h5>
+            </div>
+            <p class="shipping-note">Taxes and shipping calculated at checkout</p>
+            <button class="checkout-btn" id="checkoutButton" type="button">CHECK OUT</button>
+            <div class="view-cart">
+                <a href="sections/cart_view.html">VIEW CART</a>
+            </div>
+        </div>
+    </aside>
+
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/shop-filters.js"></script>
+</body>
+</html>

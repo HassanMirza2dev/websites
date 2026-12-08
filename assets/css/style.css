@@ -286,6 +286,185 @@ section.container h2 {
     transform: scale(1.06);
 }
 
+.shop-page {
+    min-height: 100vh;
+}
+
+.shop-page-heading {
+    padding: 72px 0 42px;
+    text-align: center;
+}
+
+.shop-page-heading p {
+    margin-bottom: 12px;
+    color: var(--beige);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 4px;
+}
+
+.shop-page-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 52px);
+    font-weight: 600;
+}
+
+.shop-page-products {
+    padding-bottom: 90px;
+}
+
+.shop-page-products .product-card h2 {
+    margin-top: 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.shop-page-products .product-card > p {
+    color: var(--gray);
+}
+
+.shop-page-products .product-card .btn {
+    padding: 10px 20px;
+    border-radius: 3px;
+}
+
+.shop-filters {
+    padding: 0 24px 12px;
+    border: 1px solid #e5e5e5;
+    border-radius: 0 0 24px 24px;
+    background: #fff;
+}
+
+.shop-filter-group {
+    padding: 18px 0;
+}
+
+.shop-filter-group + .shop-filter-group {
+    border-top: 1px solid #e5e5e5;
+}
+
+.shop-filter-group summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    list-style: none;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.shop-filter-group summary::-webkit-details-marker {
+    display: none;
+}
+
+.shop-filter-group summary i {
+    font-size: 16px;
+    transition: transform 0.2s ease;
+}
+
+.shop-filter-group[open] summary i {
+    transform: rotate(180deg);
+}
+
+.shop-price-filter {
+    padding-top: 24px;
+}
+
+.shop-price-filter input[type="range"] {
+    display: block;
+    width: 100%;
+    height: 6px;
+    margin: 0;
+    border-radius: 999px;
+    accent-color: #222;
+    cursor: pointer;
+}
+
+.shop-price-values {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+    color: #555;
+    font-size: 14px;
+}
+
+.shop-price-values output {
+    color: var(--beige);
+    text-align: right;
+}
+
+.shop-availability-filters {
+    display: grid;
+    gap: 18px;
+    padding-top: 24px;
+}
+
+.shop-filter-switch {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    color: #555;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.shop-filter-switch input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.shop-switch-track {
+    position: relative;
+    flex: 0 0 48px;
+    height: 26px;
+    border-radius: 999px;
+    background: #ccc;
+    transition: background-color 0.2s ease;
+}
+
+.shop-switch-track::before {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    content: "";
+    transition: transform 0.2s ease;
+}
+
+.shop-filter-switch input:checked + .shop-switch-track {
+    background: #222;
+}
+
+.shop-filter-switch input:checked + .shop-switch-track::before {
+    transform: translateX(22px);
+}
+
+.shop-filter-switch input:focus-visible + .shop-switch-track {
+    outline: 2px solid #222;
+    outline-offset: 3px;
+}
+
+.shop-filter-empty[hidden],
+.shop-product-column[hidden] {
+    display: none !important;
+}
+
+.shop-filter-empty {
+    padding: 28px 12px;
+    color: #666;
+    text-align: center;
+}
+
 
 /* =================================
    SHOPPING CART DRAWER
@@ -516,7 +695,7 @@ section.container h2 {
 }
 
 .checkout-btn:hover {
-    background: #d87598;
+    background: #171717;
 }
 
 /* View Cart */
@@ -1308,12 +1487,23 @@ section.container h2 {
 
 .place-order-btn {
     width: 100%;
-    height: 58px;
+    height: 87px;
     border: none;
-    background: var(--cart-accent);
-    color: white;
-    letter-spacing: 3px;
-    font-weight: 600;
+    background: #222;
+    color: #fff;
+    font-size: 24px;
+    letter-spacing: 5px;
+    font-weight: 700;
+    transition: background-color 0.2s ease;
+}
+
+.place-order-btn:hover {
+    background: #444;
+}
+
+.place-order-btn:focus-visible {
+    outline: 3px solid #222;
+    outline-offset: 3px;
 }
 
 .order-summary {

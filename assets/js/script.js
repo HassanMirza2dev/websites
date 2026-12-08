@@ -12,6 +12,11 @@ const sections = [
 ];
 
 async function loadSections() {
+    if (document.body.classList.contains("shop-page")) {
+        initializeCart();
+        return;
+    }
+
     await Promise.all(sections.map(async section => {
         const response = await fetch(section.file);
         if (!response.ok) {
@@ -312,8 +317,3 @@ function initializeCart() {
 loadSections().catch(error => {
     console.error("Failed to initialize page:", error);
 });
-let note = {
-    hidden: false
-};
-
-console.log(!note.hidden);
